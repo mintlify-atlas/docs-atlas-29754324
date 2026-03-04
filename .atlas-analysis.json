@@ -1,0 +1,63 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "React Google reCAPTCHA",
+  "projectDescription": "React component wrapper for Google reCAPTCHA v2",
+  "theme": "palm",
+  "primaryColor": "#848c8e",
+  "lightColor": "#11161e",
+  "darkColor": "#cfd0d2",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "introduction",
+          "installation",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Guides",
+        "pages": [
+          "guides/basic-usage",
+          "guides/invisible-recaptcha",
+          "guides/advanced-usage",
+          "guides/enterprise",
+          "guides/hiding-badge"
+        ]
+      },
+      {
+        "group": "API Reference",
+        "pages": [
+          "api/component-props",
+          "api/component-methods"
+        ]
+      },
+      {
+        "group": "Resources",
+        "pages": [
+          "migration",
+          "changelog"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Google reCAPTCHA v2 integration",
+    "Invisible reCAPTCHA support",
+    "Enterprise reCAPTCHA support",
+    "Promise-based async execution",
+    "CSP nonce support",
+    "Multiple themes and sizes",
+    "Automatic script loading"
+  ],
+  "publicApiSurface": [
+    "ReCAPTCHA component (default export with script loader)",
+    "ReCAPTCHA component (named export, bare component)",
+    "getValue() method",
+    "getWidgetId() method",
+    "reset() method",
+    "execute() method",
+    "executeAsync() method"
+  ]
+}
