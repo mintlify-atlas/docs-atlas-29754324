@@ -1,97 +1,202 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "React Google reCAPTCHA"
+description: "React component wrapper for Google reCAPTCHA v2"
+mode: "custom"
 ---
 
-## Setting up
+<div className="relative overflow-hidden bg-[#020627] dark:bg-[#020627] py-20">
+  <div className="max-w-6xl mx-auto px-6 lg:px-8">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="lg:col-span-7">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white dark:text-white mb-6">
+          React Google reCAPTCHA
+        </h1>
+        <p className="text-base sm:text-lg text-gray-300 dark:text-gray-300 max-w-2xl mb-8">
+          A powerful React component wrapper for Google reCAPTCHA v2. Protect your applications from spam and abuse with an easy-to-use, fully customizable integration.
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <a 
+            href="/quickstart" 
+            className="inline-flex items-center px-6 py-3 rounded-lg bg-[#529c3a] hover:bg-[#62ac4a] text-white dark:text-white font-semibold transition-colors no-underline"
+          >
+            Get Started
+          </a>
+          <a 
+            href="/api/component-props" 
+            className="inline-flex items-center px-6 py-3 rounded-lg border border-white/30 bg-white/10 hover:bg-white/20 hover:border-white/50 text-white dark:text-white font-semibold transition-colors no-underline"
+          >
+            API Reference
+          </a>
+        </div>
+      </div>
+      <div className="lg:col-span-5 hidden lg:block">
+        <div className="relative">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#529c3a]/20 to-transparent rounded-2xl blur-3xl"></div>
+          <div className="relative bg-[#1a1d27] dark:bg-[#1a1d27] border border-[#27272a] dark:border-[#27272a] rounded-2xl p-6">
+            <pre className="text-sm text-gray-300 dark:text-gray-300 overflow-x-auto">
+              <code>{`import ReCAPTCHA from "react-google-recaptcha";
 
-Get your documentation site up and running in minutes.
+function MyForm() {
+  return (
+    <ReCAPTCHA
+      sitekey="YOUR_SITE_KEY"
+      onChange={(value) => {
+        console.log("Captcha value:", value);
+      }}
+    />
+  );
+}`}</code>
+            </pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white mb-4">
+    Quick Start
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Get up and running with React Google reCAPTCHA in minutes
+  </p>
 
-## Make it yours
+  <Steps>
+    <Step title="Install the package">
+      Install react-google-recaptcha using your preferred package manager:
 
-Design a docs site that looks great and empowers your users.
+      <CodeGroup>
+      ```bash npm
+      npm install react-google-recaptcha
+      ```
 
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
+      ```bash yarn
+      yarn add react-google-recaptcha
+      ```
 
-## Create beautiful pages
+      ```bash pnpm
+      pnpm add react-google-recaptcha
+      ```
+      </CodeGroup>
+    </Step>
 
-Everything you need to create world-class documentation.
+    <Step title="Get your reCAPTCHA site key">
+      Sign up for a [Google reCAPTCHA API key](https://www.google.com/recaptcha/admin). You'll receive a site key and secret key. The site key is what you'll use in your React application.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+      <Info>
+        Make sure to select reCAPTCHA v2 when registering your site. This library is designed specifically for v2.
+      </Info>
+    </Step>
 
-## Need inspiration?
+    <Step title="Add the component to your form">
+      Import the ReCAPTCHA component and add it to your React form:
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+      ```jsx
+      import ReCAPTCHA from "react-google-recaptcha";
+
+      function ContactForm() {
+        const handleCaptchaChange = (value) => {
+          console.log("Captcha value:", value);
+          // Send this value to your backend for verification
+        };
+
+        return (
+          <form>
+            <input type="text" placeholder="Name" />
+            <input type="email" placeholder="Email" />
+            <ReCAPTCHA
+              sitekey="YOUR_SITE_KEY"
+              onChange={handleCaptchaChange}
+            />
+            <button type="submit">Submit</button>
+          </form>
+        );
+      }
+      ```
+
+      <Tip>
+        The `onChange` callback receives the response token which you should send to your backend for verification using Google's API.
+      </Tip>
+    </Step>
+  </Steps>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white mb-4">
+    Key Features
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Everything you need for robust bot protection in your React applications
+  </p>
+
+  <CardGroup cols={2}>
+    <Card title="Easy Integration" icon="rocket" href="/installation">
+      Drop-in React component with automatic script loading and minimal configuration required.
+    </Card>
+    <Card title="Invisible reCAPTCHA" icon="eye-slash" href="/guides/invisible-recaptcha">
+      Support for invisible reCAPTCHA that doesn't interrupt user experience.
+    </Card>
+    <Card title="Enterprise Support" icon="building" href="/guides/enterprise">
+      Full compatibility with Google Enterprise reCAPTCHA for advanced security needs.
+    </Card>
+    <Card title="Promise-based API" icon="code" href="/api/component-methods">
+      Modern async/await support with executeAsync() for cleaner code.
+    </Card>
+    <Card title="Multiple Themes & Sizes" icon="palette" href="/guides/basic-usage">
+      Customize appearance with light/dark themes and compact/normal/invisible sizes.
+    </Card>
+    <Card title="CSP Nonce Support" icon="shield-halved" href="/guides/advanced-usage">
+      Content Security Policy compliant with nonce attribute support.
+    </Card>
+  </CardGroup>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white mb-4">
+    Explore the Documentation
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Dive deeper into advanced usage patterns and API details
+  </p>
+
+  <CardGroup cols={3}>
+    <Card title="Basic Usage" icon="book-open" href="/guides/basic-usage">
+      Learn the fundamentals of using the ReCAPTCHA component
+    </Card>
+    <Card title="API Reference" icon="brackets-curly" href="/api/component-props">
+      Complete reference for all component props and methods
+    </Card>
+    <Card title="Advanced Usage" icon="gears" href="/guides/advanced-usage">
+      Manual script loading, recaptcha.net, and global options
+    </Card>
+    <Card title="Invisible reCAPTCHA" icon="wand-magic-sparkles" href="/guides/invisible-recaptcha">
+      Implement seamless bot protection without user interaction
+    </Card>
+    <Card title="Enterprise" icon="briefcase" href="/guides/enterprise">
+      Configure Google Enterprise reCAPTCHA integration
+    </Card>
+    <Card title="Migration Guide" icon="arrow-right-arrow-left" href="/migration">
+      Upgrade from older versions with our migration guide
+    </Card>
+  </CardGroup>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#529c3a]/10 to-[#238636]/5 dark:from-[#529c3a]/10 dark:to-[#238636]/5 border border-[#529c3a]/20 dark:border-[#529c3a]/20 p-8 sm:p-12">
+    <div className="relative">
+      <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+        Ready to protect your application?
+      </h2>
+      <p className="text-base text-gray-600 dark:text-gray-400 mb-6 max-w-2xl">
+        Get started with React Google reCAPTCHA today and add enterprise-grade bot protection to your forms in minutes.
+      </p>
+      <a 
+        href="/quickstart" 
+        className="inline-flex items-center px-6 py-3 rounded-lg bg-[#238636] hover:bg-[#2ea043] text-white dark:text-white font-semibold transition-colors no-underline"
+      >
+        Start Building →
+      </a>
+    </div>
+  </div>
+</div>

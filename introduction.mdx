@@ -1,0 +1,86 @@
+---
+title: Introduction
+description: Learn about react-google-recaptcha, a React component wrapper for Google reCAPTCHA v2
+---
+
+## What is react-google-recaptcha?
+
+react-google-recaptcha is a React component library that provides an easy-to-use wrapper for [Google reCAPTCHA v2](https://developers.google.com/recaptcha/docs/display). It allows you to quickly integrate CAPTCHA verification into your React applications to protect forms from spam and abuse.
+
+The library handles the complexity of loading the Google reCAPTCHA script asynchronously and provides a clean, declarative React API for interacting with the CAPTCHA widget.
+
+## Why Use This Library?
+
+<CardGroup cols={2}>
+  <Card title="Simple Integration" icon="plug">
+    Drop-in React component with minimal configuration required - just add your site key and you're ready to go
+  </Card>
+  <Card title="Multiple Size Options" icon="expand">
+    Support for normal, compact, and invisible CAPTCHA modes to fit your UI requirements
+  </Card>
+  <Card title="Ref API Access" icon="code">
+    Programmatic control through ref methods like `execute()`, `reset()`, and `getValue()`
+  </Card>
+  <Card title="TypeScript Ready" icon="check">
+    Full TypeScript support with comprehensive prop types and type definitions
+  </Card>
+</CardGroup>
+
+## Key Features
+
+### Automatic Script Loading
+
+The library automatically loads the Google reCAPTCHA script asynchronously, so you don't need to manually add script tags to your HTML. It uses `react-async-script` internally to handle script injection.
+
+### Flexible CAPTCHA Types
+
+Supports all reCAPTCHA v2 configurations:
+- **Normal** - Standard CAPTCHA widget (default)
+- **Compact** - Smaller widget for mobile or constrained spaces
+- **Invisible** - No visible widget, triggered programmatically
+
+### Theme and Localization
+
+Customize the appearance with light/dark themes and support for multiple languages through the `hl` (language) parameter.
+
+### Enterprise Support
+
+Built-in support for Google reCAPTCHA Enterprise by setting `window.recaptchaOptions.enterprise = true`.
+
+### Network Flexibility
+
+When google.com is blocked, automatically switch to recaptcha.net by configuring `window.recaptchaOptions.useRecaptchaNet = true`.
+
+## reCAPTCHA v2 vs v3
+
+<Note>
+This library is specifically designed for **reCAPTCHA v2**, which requires user interaction (checkbox or challenge). If you need reCAPTCHA v3 (score-based, no user interaction), you'll need a different library.
+</Note>
+
+reCAPTCHA v2 provides:
+- **Checkbox verification** - "I'm not a robot" checkbox
+- **Image challenges** - Select images matching a criteria
+- **Audio challenges** - Alternative for accessibility
+- **Invisible mode** - Triggered programmatically without visible widget
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install the library and get your API keys
+  </Card>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Build your first reCAPTCHA-protected form
+  </Card>
+</CardGroup>
+
+## Additional Resources
+
+<CardGroup cols={2}>
+  <Card title="Google reCAPTCHA Docs" icon="google" href="https://developers.google.com/recaptcha/docs/display">
+    Official Google reCAPTCHA v2 documentation
+  </Card>
+  <Card title="Get API Keys" icon="key" href="http://www.google.com/recaptcha/admin">
+    Register your site and obtain API keys
+  </Card>
+</CardGroup>

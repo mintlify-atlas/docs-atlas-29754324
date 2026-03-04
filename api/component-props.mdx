@@ -1,0 +1,303 @@
+---
+title: Component Props
+description: Complete reference for all ReCAPTCHA component properties
+---
+
+The `ReCAPTCHA` component accepts various props to customize its appearance and behavior. All props can be passed as standard React component properties.
+
+## Required Props
+
+<ParamField path="sitekey" type="string" required>
+  Your Google reCAPTCHA site key. You can obtain this by [signing up for an API key pair](http://www.google.com/recaptcha/admin).
+
+  ```jsx
+  <ReCAPTCHA sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" />
+  ```
+</ParamField>
+
+## Callback Props
+
+<ParamField path="onChange" type="function">
+  Callback function that is called when the user successfully completes the captcha challenge. Receives the captcha token as a parameter.
+
+  **Default:** `() => {}`
+
+  ```jsx
+  function handleChange(token) {
+    console.log("Captcha token:", token);
+    // Send token to your backend for verification
+  }
+
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    onChange={handleChange}
+  />
+  ```
+</ParamField>
+
+<ParamField path="onExpired" type="function">
+  Callback function that is called when the captcha challenge expires and needs to be redone by the user. By default, if not provided, it will call `onChange` with `null` to signify expiration.
+
+  ```jsx
+  function handleExpired() {
+    console.log("Captcha expired, user needs to verify again");
+    setError("Please complete the captcha again");
+  }
+
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    onExpired={handleExpired}
+  />
+  ```
+</ParamField>
+
+<ParamField path="onErrored" type="function">
+  Callback function that is called when the captcha challenge encounters an error, most likely due to network issues.
+
+  ```jsx
+  function handleError() {
+    console.error("Captcha failed to load");
+    setError("Unable to load captcha. Please check your connection.");
+  }
+
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    onErrored={handleError}
+  />
+  ```
+</ParamField>
+
+<ParamField path="asyncScriptOnLoad" type="function">
+  Callback function that is called when the Google reCAPTCHA script has been loaded. This is useful for performing actions after the reCAPTCHA API is ready.
+
+  <Note>
+    This prop is only available when using the default export (wrapper component), not when using the named `ReCAPTCHA` export.
+  </Note>
+
+  ```jsx
+  function handleScriptLoad() {
+    console.log("reCAPTCHA script loaded successfully");
+  }
+
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    asyncScriptOnLoad={handleScriptLoad}
+  />
+  ```
+</ParamField>
+
+## Appearance Props
+
+<ParamField path="theme" type="enum">
+  The color theme of the widget.
+
+  **Options:** `"light"` | `"dark"`
+
+  **Default:** `"light"`
+
+  ```jsx
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    theme="dark"
+  />
+  ```
+</ParamField>
+
+<ParamField path="size" type="enum">
+  The size of the widget. Use `"invisible"` for invisible reCAPTCHA which requires manual execution.
+
+  **Options:** `"compact"` | `"normal"` | `"invisible"`
+
+  **Default:** `"normal"`
+
+  ```jsx
+  // Compact size for mobile
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    size="compact"
+  />
+
+  // Invisible reCAPTCHA
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    size="invisible"
+    ref={recaptchaRef}
+  />
+  ```
+</ParamField>
+
+<ParamField path="badge" type="enum">
+  Position of the reCAPTCHA badge. Only applies when using `size="invisible"`.
+
+  **Options:** `"bottomright"` | `"bottomleft"` | `"inline"`
+
+  **Default:** `"bottomright"`
+
+  ```jsx
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    size="invisible"
+    badge="inline"
+  />
+  ```
+</ParamField>
+
+## Interaction Props
+
+<ParamField path="type" type="enum">
+  The type of captcha challenge to display initially.
+
+  **Options:** `"image"` | `"audio"`
+
+  **Default:** `"image"`
+
+  ```jsx
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    type="audio"
+  />
+  ```
+</ParamField>
+
+<ParamField path="tabindex" type="number">
+  The tabindex attribute for keyboard navigation.
+
+  **Default:** `0`
+
+  ```jsx
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    tabindex={1}
+  />
+  ```
+</ParamField>
+
+## Localization Props
+
+<ParamField path="hl" type="string">
+  Forces the widget to render in a specific language. Uses the [hl language code](https://developers.google.com/recaptcha/docs/language) parameter.
+
+  ```jsx
+  // Display in Spanish
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    hl="es"
+  />
+
+  // Display in French
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    hl="fr"
+  />
+  ```
+</ParamField>
+
+## Advanced Props
+
+<ParamField path="stoken" type="string">
+  The secure token parameter that allows the captcha to be used from different domains. See [Google's secure token documentation](https://developers.google.com/recaptcha/docs/secure_token) for more information.
+
+  ```jsx
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    stoken="your-secure-token"
+  />
+  ```
+</ParamField>
+
+<ParamField path="grecaptcha" type="object">
+  Manually provide the grecaptcha object instead of loading it automatically. This is useful when you want to manage the reCAPTCHA script loading yourself.
+
+  <Warning>
+    When using this prop, you must use the named export `{ ReCAPTCHA }` instead of the default export, as the default export automatically loads the script.
+  </Warning>
+
+  ```jsx
+  import { ReCAPTCHA } from "react-google-recaptcha";
+
+  const grecaptchaObject = window.grecaptcha;
+
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    grecaptcha={grecaptchaObject}
+  />
+  ```
+</ParamField>
+
+<ParamField path="isolated" type="boolean">
+  For plugin owners to not interfere with existing reCAPTCHA installations on a page. If `true`, this reCAPTCHA instance will be part of a separate ID space.
+
+  **Default:** `false`
+
+  ```jsx
+  <ReCAPTCHA
+    sitekey="your-site-key"
+    isolated={true}
+  />
+  ```
+</ParamField>
+
+## Additional HTML Attributes
+
+The component also accepts any standard HTML div attributes (className, style, id, etc.) which will be passed through to the container div element.
+
+```jsx
+<ReCAPTCHA
+  sitekey="your-site-key"
+  className="my-recaptcha"
+  style={{ display: "inline-block" }}
+  id="recaptcha-container"
+/>
+```
+
+## Common Prop Combinations
+
+### Invisible reCAPTCHA with Custom Badge Position
+
+```jsx
+const recaptchaRef = React.useRef();
+
+<form onSubmit={() => recaptchaRef.current.execute()}>
+  <ReCAPTCHA
+    ref={recaptchaRef}
+    sitekey="your-site-key"
+    size="invisible"
+    badge="inline"
+    onChange={handleToken}
+  />
+  <button type="submit">Submit</button>
+</form>
+```
+
+### Dark Theme with Audio Challenge
+
+```jsx
+<ReCAPTCHA
+  sitekey="your-site-key"
+  theme="dark"
+  type="audio"
+  onChange={handleChange}
+/>
+```
+
+### Compact Size with Error Handling
+
+```jsx
+<ReCAPTCHA
+  sitekey="your-site-key"
+  size="compact"
+  onChange={handleChange}
+  onExpired={handleExpired}
+  onErrored={handleError}
+/>
+```
+
+### Localized reCAPTCHA
+
+```jsx
+<ReCAPTCHA
+  sitekey="your-site-key"
+  hl="de" // German
+  onChange={handleChange}
+/>
+```
